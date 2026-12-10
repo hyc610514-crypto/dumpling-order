@@ -129,9 +129,8 @@
                 <div>
                     <h2 class="font-bold text-amber-900 text-base sm:text-lg">冷凍配送運費優惠</h2>
                     <ul class="text-xs sm:text-sm text-amber-800 mt-1 space-y-1">
-                        <li>▪️ <strong>全家冷凍店到店：</strong>滿 <span class="text-rose-600 font-bold">$588</span> 免運（未滿運費 $129）</li>
-                        <li>▪️ <strong>7-11冷凍店到店：</strong>滿 <span class="text-rose-600 font-bold">$1,300</span> 免運（未滿運費 $129）</li>
-                        <li>▪️ <strong>黑貓冷凍宅配：</strong>滿 <span class="text-rose-600 font-bold">$1,800</span> 免運（未滿運費 $160）</li>
+                        <li>▪️ <strong>全家冷凍店到店：</strong>滿 <span class="text-rose-600 font-bold">$588</span> 免運，取貨付款（未滿運費 $129）</li>
+                        <li>▪️ <strong>黑貓冷凍宅配：</strong>滿 <span class="text-rose-600 font-bold">$1,800</span> 免運，先匯款（未滿運費 $160）</li>
                     </ul>
                 </div>
             </div>
@@ -309,7 +308,7 @@
                 <span>🚚 選擇冷凍配送方式</span>
             </h2>
 
-            <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 <!-- 選項 1：全家冷凍店到店 -->
                 <label class="cursor-pointer relative">
                     <input type="radio" name="shipping" value="family" checked onchange="handleShippingChange()" class="peer sr-only">
@@ -319,8 +318,8 @@
                                 <div class="font-bold text-base text-gray-900 flex items-center gap-1.5">
                                     <span>🏪 全家冷凍店到店</span>
                                 </div>
-                                <p class="text-xs text-gray-600 mt-1">
-                                    滿 <strong class="text-rose-600">$588</strong> 免運（未滿運費 $129）
+                                <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                                    滿 <strong class="text-rose-600">$588</strong> 免運，取貨付款（未滿運費 $129）
                                 </p>
                             </div>
                             <div class="w-5 h-5 rounded-full border-2 border-gray-300 peer-checked:border-rose-600 flex items-center justify-center shrink-0 mt-0.5">
@@ -333,30 +332,7 @@
                     </div>
                 </label>
 
-                <!-- 選項 2：7-11冷凍店到店 -->
-                <label class="cursor-pointer relative">
-                    <input type="radio" name="shipping" value="seven" onchange="handleShippingChange()" class="peer sr-only">
-                    <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-rose-600 peer-checked:bg-rose-50/40 transition-all h-full flex flex-col justify-between">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <div class="font-bold text-base text-gray-900 flex items-center gap-1.5">
-                                    <span>🏪 7-11冷凍店到店</span>
-                                </div>
-                                <p class="text-xs text-gray-600 mt-1">
-                                    滿 <strong class="text-rose-600">$1,300</strong> 免運（未滿運費 $129）
-                                </p>
-                            </div>
-                            <div class="w-5 h-5 rounded-full border-2 border-gray-300 peer-checked:border-rose-600 flex items-center justify-center shrink-0 mt-0.5">
-                                <div class="w-2.5 h-2.5 rounded-full bg-rose-600 opacity-0 peer-checked:opacity-100"></div>
-                            </div>
-                        </div>
-                        <div id="hint-seven" class="mt-3 text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-100 text-gray-600">
-                            還差 $1,300 即可享免運優惠！
-                        </div>
-                    </div>
-                </label>
-
-                <!-- 選項 3：黑貓冷凍宅配 -->
+                <!-- 選項 2：黑貓冷凍宅配 -->
                 <label class="cursor-pointer relative">
                     <input type="radio" name="shipping" value="home" onchange="handleShippingChange()" class="peer sr-only">
                     <div class="p-4 rounded-2xl border-2 border-gray-200 peer-checked:border-rose-600 peer-checked:bg-rose-50/40 transition-all h-full flex flex-col justify-between">
@@ -365,8 +341,8 @@
                                 <div class="font-bold text-base text-gray-900 flex items-center gap-1.5">
                                     <span>🐈‍⬛ 黑貓冷凍宅配</span>
                                 </div>
-                                <p class="text-xs text-gray-600 mt-1">
-                                    滿 <strong class="text-rose-600">$1,800</strong> 免運（未滿運費 $160）
+                                <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                                    滿 <strong class="text-rose-600">$1,800</strong> 免運，先匯款（未滿運費 $160）
                                 </p>
                             </div>
                             <div class="w-5 h-5 rounded-full border-2 border-gray-300 peer-checked:border-rose-600 flex items-center justify-center shrink-0 mt-0.5">
@@ -412,7 +388,7 @@
                         已選擇配送方式
                     </label>
                     <div id="selected-shipping-display" class="px-4 py-2.5 rounded-xl bg-rose-50/70 border border-rose-200 text-rose-900 font-bold text-sm sm:text-base">
-                        🏪 全家冷凍店到店（滿 $588 免運）
+                        🏪 全家冷凍店到店：滿 $588 免運，取貨付款（未滿運費 $129）
                     </div>
                 </div>
 
@@ -439,7 +415,7 @@
         <!-- 五、訂單明細結算與匯款帳號資訊 -->
         <section class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-rose-200 card-shadow" id="checkout-section">
             <h2 class="text-xl sm:text-2xl font-black text-gray-900 flex items-center gap-2 pb-4 border-b border-gray-100">
-                <span>🧾 訂單明細與匯款結算</span>
+                <span>🧾 訂單明細與總款項結算</span>
             </h2>
 
             <!-- 已選購商品清單 -->
@@ -470,7 +446,7 @@
                     <span class="font-bold text-gray-900">$<span id="shipping-amount">0</span></span>
                 </div>
                 <div class="pt-3 border-t border-rose-200 flex justify-between items-baseline">
-                    <span class="text-base sm:text-lg font-black text-gray-900">總匯款金額（含運費）</span>
+                    <span class="text-base sm:text-lg font-black text-gray-900">總款項金額（含運費）</span>
                     <div class="text-2xl sm:text-3xl font-black text-rose-600">
                         $<span id="grand-total">0</span>
                     </div>
@@ -594,7 +570,9 @@
 
             // 2. 指定接收訂單通知的 Email（支援多位收件人，請以半形逗號分隔）
             SELLER_EMAILS: [
-                'hyc610514@gmail.com'
+                'a0980321581@gmail.com',
+                'z0622473@gmail.com',
+                'alan@yipo.com.tw'
             ],
 
             // 3. 目標 Google Sheet ID（已預設綁定）
@@ -607,22 +585,16 @@
         const SHIPPING_OPTIONS = {
             family: {
                 label: '全家冷凍店到店',
+                displayBanner: '🏪 全家冷凍店到店：滿 $588 免運，取貨付款（未滿運費 $129）',
                 threshold: 588,
                 fee: 129,
                 addressLabel: '全家門市名稱或店號',
                 addressPlaceholder: '請輸入全家門市名稱或店號（例如：全家 內湖瑞光店）',
                 hintId: 'hint-family'
             },
-            seven: {
-                label: '7-11冷凍店到店',
-                threshold: 1300,
-                fee: 129,
-                addressLabel: '7-11門市名稱或店號',
-                addressPlaceholder: '請輸入7-11門市名稱或店號（例如：7-11 內湖門市）',
-                hintId: 'hint-seven'
-            },
             home: {
                 label: '黑貓冷凍宅配',
+                displayBanner: '🐈‍⬛ 黑貓冷凍宅配：滿 $1,800 免運，先匯款（未滿運費 $160）',
                 threshold: 1800,
                 fee: 160,
                 addressLabel: '完整宅配收件地址',
@@ -727,7 +699,7 @@
                 promo_combo: 0
             },
             selectedCombo: '塔香+塔香',
-            shippingMethod: 'family', // 'family' | 'seven' | 'home'
+            shippingMethod: 'family', // 'family' | 'home'
             isSubmitting: false,
             isOrderSubmitted: false,
             latestOrderRecord: null
@@ -945,17 +917,14 @@
         function handleShippingChange() {
             const checkedRadio = document.querySelector('input[name="shipping"]:checked');
             state.shippingMethod = checkedRadio ? checkedRadio.value : 'family';
-            const opt = SHIPPING_OPTIONS[state.shippingMethod];
+            const opt = SHIPPING_OPTIONS[state.shippingMethod] || SHIPPING_OPTIONS.family;
 
             const displayEl = document.getElementById('selected-shipping-display');
             const addrLabelEl = document.getElementById('address-label');
             const addrInputEl = document.getElementById('cust-address');
 
             if (displayEl) {
-                displayEl.textContent = `🏪 ${opt.label}（滿 $${opt.threshold.toLocaleString()} 免運）`;
-                if (state.shippingMethod === 'home') {
-                    displayEl.textContent = `🐈‍⬛ ${opt.label}（滿 $${opt.threshold.toLocaleString()} 免運）`;
-                }
+                displayEl.textContent = opt.displayBanner;
             }
             if (addrLabelEl) {
                 addrLabelEl.innerHTML = `${opt.addressLabel} <span class="text-rose-600">*</span>`;
@@ -1056,7 +1025,7 @@
             const totalCount = items.reduce((sum, item) => sum + item.qty, 0);
             const subtotal = items.reduce((sum, item) => sum + item.subtotal, 0);
 
-            // 更新三種配送方式的免運差額提示
+            // 更新配送方式的免運差額提示
             Object.entries(SHIPPING_OPTIONS).forEach(([key, opt]) => {
                 const hintEl = document.getElementById(opt.hintId);
                 if (!hintEl) return;
@@ -1074,7 +1043,7 @@
             });
 
             // 計算當前所選配送方式運費
-            const currentShipping = SHIPPING_OPTIONS[state.shippingMethod];
+            const currentShipping = SHIPPING_OPTIONS[state.shippingMethod] || SHIPPING_OPTIONS.family;
             let shippingFee = 0;
             if (subtotal > 0) {
                 shippingFee = subtotal >= currentShipping.threshold ? 0 : currentShipping.fee;
@@ -1195,7 +1164,7 @@
             const address = document.getElementById('cust-address').value.trim();
             const note = document.getElementById('cust-note').value.trim();
 
-            const currentShipping = SHIPPING_OPTIONS[state.shippingMethod];
+            const currentShipping = SHIPPING_OPTIONS[state.shippingMethod] || SHIPPING_OPTIONS.family;
 
             if (!name) {
                 showToast('⚠️ 請填寫「訂購人姓名」');
@@ -1247,7 +1216,7 @@
                 '━━━━━━━━━━━━━━',
                 `▫️ 商品小計：$${subtotal.toLocaleString()}`,
                 `▫️ 冷凍運費：$${shippingFee.toLocaleString()}${shippingFee === 0 ? ' (已達免運)' : ''}`,
-                `💰 總匯款金額（含運費）：$${grandTotal.toLocaleString()}`,
+                `💰 總款項金額（含運費）：$${grandTotal.toLocaleString()}`,
                 '━━━━━━━━━━━━━━',
                 '🏦 匯款資訊：陳芳如｜郵局(700) 00712000146219'
             ].filter(Boolean).join('\n');
