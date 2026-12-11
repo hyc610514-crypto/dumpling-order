@@ -128,8 +128,11 @@
                 <span class="text-2xl sm:text-3xl shrink-0">📦</span>
                 <div>
                     <h2 class="font-bold text-amber-900 text-base sm:text-lg">冷凍配送運費優惠</h2>
-                    <ul class="text-xs sm:text-sm text-amber-800 mt-1 space-y-1">
-                        <li>▪️ <strong>全家冷凍店到店：</strong>滿 <span class="text-rose-600 font-bold">$588</span> 免運，取貨付款（未滿運費 $129）</li>
+                    <ul class="text-xs sm:text-sm text-amber-800 mt-1 space-y-1.5">
+                        <li>
+                            ▪️ <strong>全家冷凍店到店：</strong>滿 <span class="text-rose-600 font-bold">$588</span> 免運，取貨付款（未滿運費 $129）
+                            <span class="inline-block bg-rose-600 text-white font-black text-xs px-2 py-0.5 rounded-md ml-1 shadow-2xs">⚠️ 請勿先匯款</span>
+                        </li>
                         <li>▪️ <strong>黑貓冷凍宅配：</strong>滿 <span class="text-rose-600 font-bold">$1,800</span> 免運，先匯款（未滿運費 $160）</li>
                     </ul>
                 </div>
@@ -279,7 +282,7 @@
                     </button>
                     <button type="button" onclick="filterCategory('snack')" id="tab-snack"
                         class="cat-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-gray-600 hover:text-orange-600 transition-all">
-                        手工小吃點心 (20)
+                        手工小吃點心 (17)
                     </button>
                 </div>
             </div>
@@ -324,6 +327,11 @@
                                 <p class="text-xs sm:text-sm text-gray-600 mt-1">
                                     滿 <strong class="text-rose-600">$588</strong> 免運，取貨付款（未滿運費 $129）
                                 </p>
+                                <div class="mt-1.5">
+                                    <span class="inline-flex items-center gap-1 bg-rose-600 text-white font-black text-xs px-2.5 py-0.5 rounded-md shadow-2xs">
+                                        ⚠️ 請勿先匯款
+                                    </span>
+                                </div>
                             </div>
                             <div class="w-5 h-5 rounded-full border-2 border-gray-300 peer-checked:border-rose-600 flex items-center justify-center shrink-0 mt-0.5">
                                 <div class="w-2.5 h-2.5 rounded-full bg-rose-600 opacity-0 peer-checked:opacity-100"></div>
@@ -390,8 +398,9 @@
                     <label class="block text-sm font-bold text-gray-700 mb-1.5">
                         已選擇配送方式
                     </label>
-                    <div id="selected-shipping-display" class="px-4 py-2.5 rounded-xl bg-rose-50/70 border border-rose-200 text-rose-900 font-bold text-sm sm:text-base">
-                        🏪 全家冷凍店到店：滿 $588 免運，取貨付款（未滿運費 $129）
+                    <div id="selected-shipping-display" class="px-4 py-2.5 rounded-xl bg-rose-50/70 border border-rose-200 text-rose-900 font-bold text-sm sm:text-base flex flex-wrap items-center gap-2">
+                        <span>🏪 全家冷凍店到店：滿 $588 免運，取貨付款（未滿運費 $129）</span>
+                        <span class="inline-block bg-rose-600 text-white font-black text-xs px-2.5 py-0.5 rounded-md shadow-2xs">⚠️ 請勿先匯款</span>
                     </div>
                 </div>
 
@@ -460,9 +469,14 @@
             <div class="mt-5 bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-4 sm:p-5 border border-amber-200">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <span class="inline-block text-xs font-bold bg-amber-600 text-white px-2.5 py-0.5 rounded-md mb-1.5">
-                            🏦 匯款帳號資訊
-                        </span>
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="inline-block text-xs font-bold bg-amber-600 text-white px-2.5 py-0.5 rounded-md">
+                                🏦 匯款帳號資訊（黑貓宅配專用）
+                            </span>
+                            <span class="inline-block text-xs font-black bg-rose-600 text-white px-2.5 py-0.5 rounded-md">
+                                ⚠️ 選擇全家冷凍店到店取貨付款者，請勿先匯款
+                            </span>
+                        </div>
                         <div class="space-y-1 text-sm sm:text-base text-gray-800">
                             <p>戶名：<strong>陳芳如</strong></p>
                             <p>郵局代號：<strong>700</strong></p>
@@ -587,8 +601,8 @@
          */
         const SHIPPING_OPTIONS = {
             family: {
-                label: '全家冷凍店到店',
-                displayBanner: '🏪 全家冷凍店到店：滿 $588 免運，取貨付款（未滿運費 $129）',
+                label: '全家冷凍店到店（取貨付款，請勿先匯款）',
+                displayBannerHtml: '<span>🏪 全家冷凍店到店：滿 $588 免運，取貨付款（未滿運費 $129）</span><span class="inline-block bg-rose-600 text-white font-black text-xs px-2.5 py-0.5 rounded-md shadow-2xs">⚠️ 請勿先匯款</span>',
                 threshold: 588,
                 fee: 129,
                 addressLabel: '全家門市名稱或店號',
@@ -596,8 +610,8 @@
                 hintId: 'hint-family'
             },
             home: {
-                label: '黑貓冷凍宅配',
-                displayBanner: '🐈‍⬛ 黑貓冷凍宅配：滿 $1,800 免運，先匯款（未滿運費 $160）',
+                label: '黑貓冷凍宅配（先匯款）',
+                displayBannerHtml: '<span>🐈‍⬛ 黑貓冷凍宅配：滿 $1,800 免運，先匯款（未滿運費 $160）</span>',
                 threshold: 1800,
                 fee: 160,
                 addressLabel: '完整宅配收件地址',
@@ -607,7 +621,7 @@
         };
 
         /**
-         * 商品資料庫定義（已依最新菜單圖片全面校對規格與價格）
+         * 商品資料庫定義
          */
         const PRODUCTS = {
             // 群組獨家買一送一（每人限購 2 組）
@@ -654,7 +668,7 @@
                     tag: '超值特惠'
                 }
             ],
-            // 全館單點：手工水餃（依最新菜單校對）
+            // 全館單點：手工水餃
             dumpling: [
                 { id: 'd_cabbage', name: '招牌高麗菜水餃', spec: '50顆', price: 200 },
                 { id: 'd_qingjiang', name: '素燥青江菜水餃', spec: '50顆', price: 220 },
@@ -665,9 +679,8 @@
                 { id: 'd_basil', name: '塔香杏鮑菇水餃', spec: '50顆', price: 310 },
                 { id: 'd_sesame', name: '麻油素菇水餃', spec: '50顆', price: 310 }
             ],
-            // 全館單點：手工小吃點心（依最新菜單校對：餛飩改為30顆、香菇貢丸改為250克）
+            // 全館單點：手工小吃點心（已移除12月限定優惠之手工鹹湯圓、八寶丸、牛蒡丸）
             snack: [
-                { id: 's_tangyuan', name: '手工鹹湯圓', spec: '季節限定 / 10顆', price: 90, badge: '季節限定' },
                 { id: 's_wonton', name: '餛飩', spec: '30顆', price: 110 },
                 { id: 's_redyeast', name: '紅麴酥排', spec: '2份', price: 110 },
                 { id: 's_tofu', name: '魯豆包', spec: '6片', price: 120 },
@@ -683,10 +696,8 @@
                 { id: 's_baowan', name: '清蒸素圓（單包）', spec: '6顆', price: 120 },
                 { id: 's_cod', name: '鱈魚排（奶素）', spec: '10片', price: 130, badge: '🥛 奶素' },
                 { id: 's_mushroom_ball', name: '香菇貢丸（蛋素）', spec: '250克', price: 200, badge: '🥚 蛋素' },
-                { id: 's_burdock_ball', name: '牛蒡丸', spec: '半斤', price: 140 },
                 { id: 's_celery_ball', name: '芹菜丸', spec: '半斤', price: 140 },
-                { id: 's_hericium', name: '猴頭菇', spec: '半斤', price: 160 },
-                { id: 's_babao_ball', name: '八寶丸（蛋素）', spec: '10顆', price: 160, badge: '🥚 蛋素' }
+                { id: 's_hericium', name: '猴頭菇', spec: '半斤', price: 160 }
             ]
         };
 
@@ -927,7 +938,7 @@
             const addrInputEl = document.getElementById('cust-address');
 
             if (displayEl) {
-                displayEl.textContent = opt.displayBanner;
+                displayEl.innerHTML = opt.displayBannerHtml;
             }
             if (addrLabelEl) {
                 addrLabelEl.innerHTML = `${opt.addressLabel} <span class="text-rose-600">*</span>`;
@@ -1097,7 +1108,7 @@
                 badgeEl.textContent = '🎉 已享免運';
                 badgeEl.className = 'text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold';
             } else {
-                badgeEl.textContent = `${currentShipping.label}未滿免運`;
+                badgeEl.textContent = `${state.shippingMethod === 'family' ? '全家冷凍店到店' : '黑貓冷凍宅配'}未滿免運`;
                 badgeEl.className = 'text-xs px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium';
             }
 
@@ -1203,6 +1214,10 @@
 
             const itemsSummary = items.map(item => `${item.name}×${item.qty}`).join('、');
 
+            const paymentNotice = state.shippingMethod === 'family'
+                ? '⚠️ 全家冷凍店到店取貨付款，請勿先匯款！'
+                : '🏦 匯款資訊：陳芳如｜郵局(700) 00712000146219';
+
             const fullText = [
                 '🥟【珠媽媽素食手工水餃餛飩・線上訂購單】',
                 `🔖 訂單編號：${orderId}`,
@@ -1221,7 +1236,7 @@
                 `▫️ 冷凍運費：$${shippingFee.toLocaleString()}${shippingFee === 0 ? ' (已達免運)' : ''}`,
                 `💰 總款項金額（含運費）：$${grandTotal.toLocaleString()}`,
                 '━━━━━━━━━━━━━━',
-                '🏦 匯款資訊：陳芳如｜郵局(700) 00712000146219'
+                paymentNotice
             ].filter(Boolean).join('\n');
 
             const sellerEmailList = (CONFIG.SELLER_EMAILS || [])
